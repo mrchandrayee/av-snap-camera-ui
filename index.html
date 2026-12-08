@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AV SNAP camera interface with live camera preview and photo capture.">
+<title>AV SNAP — Camera UI</title><link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <div class="topline"><span>STOP SCROLLING</span></div>
+  <header class="hero">
+    <p class="eyebrow">THIS CAMERA UI</p>
+    <h1>ACTUALLY CLICKS PHOTOS</h1>
+    <p class="sub">A playful camera interface built with HTML, CSS &amp; JavaScript</p>
+  </header>
+
+  <section class="studio" aria-label="AV Snap camera">
+    <div class="spark spark-one">✦</div><div class="spark spark-two">✧</div>
+    <div class="camera-wrap">
+      <div class="camera" id="camera">
+        <div class="camera-top"><span class="brand">AV SNAP</span><span class="status-led"></span></div>
+        <div class="viewfinder"><span>LIVE VIEW</span><span class="viewfinder-dot"></span></div>
+        <div class="grip"></div>
+        <div class="lens" id="lens">
+          <video id="camera-video" autoplay playsinline muted></video>
+          <div class="lens-glass"></div>
+          <div class="lens-reflection"></div>
+        </div>
+        <div class="flash" id="flash" aria-hidden="true"></div>
+        <button class="shutter" id="shutter" type="button" aria-label="Take a photo"><span></span></button>
+        <div class="camera-side"><span></span><span></span></div>
+      </div>
+      <div class="photo-card" id="photo-card" aria-live="polite">
+        <div class="photo-image"><img id="captured-photo" alt="Your captured photo" hidden><span id="photo-placeholder">YOUR PHOTO<br>APPEARS HERE</span></div>
+        <div class="photo-caption">A MOMENT TO KEEP</div>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="start-camera" class="primary-btn" type="button"><span>◉</span> START CAMERA</button>
+      <button id="switch-camera" class="secondary-btn" type="button" disabled>↻ FLIP</button>
+      <label class="flash-toggle"><input id="flash-toggle" type="checkbox"><span class="toggle"></span><span>FLASH</span></label>
+    </div>
+    <p class="status" id="status" role="status">Allow camera access, then press the shutter to take a photo.</p>
+    <a id="download-photo" class="download-link" download="av-snap-photo.png" hidden>↓ Download photo</a>
+    <canvas id="capture-canvas" hidden></canvas>
+  </section>
+
+  <section class="code-glimpse" aria-label="Source code preview">
+    <div class="code-panel"><div class="panel-head"><i></i><i></i><i></i><span>HTML</span></div>
+      <pre><code>&lt;div class="camera"&gt;
+  &lt;div class="brand"&gt;AV SNAP&lt;/div&gt;
+  &lt;label for="snap"
+    class="shutter-btn"&gt;●&lt;/label&gt;
+  &lt;div class="flash"&gt;
+    &lt;div class="flash-light"&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="grip"&gt;&lt;/div&gt;
+  &lt;div class="lens"&gt;
+    &lt;div class="glass"&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="photo"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+    <div class="code-panel"><div class="panel-head"><i></i><i></i><i></i><span>CSS</span></div>
+      <pre><code>.camera {
+  position: relative;
+  width: 300px;
+  height: 190px;
+  border-radius: 42px;
+  background: linear-gradient(
+    145deg, var(--cam-light),
+    var(--cam-main));
+  box-shadow: 0 25px 50px
+    rgba(0,0,0,.3), inset 0 4px 8px
+    rgba(255,255,255,.25);
+}
+.lens {
+  background: radial-gradient(circle,
+    #00e5ff 0%, #0984e3 25%,
+    #2d3436 70%, #000 100%);
+  border: 12px solid #3c2ab8;
+}</code></pre>
+    </div>
+  </section>
+  <footer>
+    <h2>COMMENT “CAM”<br>FOR SOURCE CODE</h2>
+    <p>Follow For More<br>Futuristic UI Animations</p>
+    <div class="footer-camera">📸</div>
+    <span class="follow-pill">FOLLOW US</span>
+  </footer>
+</main>
+<script src="js/app.js"></script>
+</body></html>
